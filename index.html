@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Atrápalo</title>
+    <style>
+        body {
+            background-color: midnightblue;
+            color: white;
+            font-family: Verdana;
+            text-align: center;
+        }
+        button {
+            background-color: gold;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        div {
+            width: 60px;
+            height: 60px;
+            background-color: aquamarine;
+            border-radius: 15px;
+            position: absolute;
+            top: 200px;
+            left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Juego 1: Atrapa el cuadro</h2>
+    <p>Puntos: <span id="puntos">0</span></p>
+    <button id="reiniciar">Reiniciar</button>
+    <div id="cuadro"></div>
+
+<script>
+const cuadro = document.getElementById("cuadro")
+const puntosTexto = document.getElementById("puntos")
+const reiniciar = document.getElementById("reiniciar")
+
+let puntos = 0
+let x = 20
+let y = 200
+let dirX = 3
+let dirY = 3
+
+setInterval(function () {
+    x = x + dirX
+    y = y + dirY
+
+    if (x >= window.innerWidth - 60 || x <= 0) {
+        dirX = dirX * -1
+    }
+    if (y >= window.innerHeight - 60 || y <= 180) {
+        dirY = dirY * -1
+    }
+    cuadro.style.left = x + "px"
+    cuadro.style.top = y + "px"
+}, 20)
+
+cuadro.onmouseover = function () {
+    cuadro.style.backgroundColor = "deeppink"
+}
+cuadro.onmouseout = function () {
+    cuadro.style.backgroundColor = "aquamarine"
+}
+cuadro.onclick = function () {
+    puntos = puntos + 1
+    puntosTexto.textContent = puntos
+}
+reiniciar.onclick = function () {
+    puntos = 0
+    puntosTexto.textContent = puntos
+    x = 20
+    y = 200
+    dirX = 3
+    dirY = 3
+}
+</script>
+</body>
+</html>
